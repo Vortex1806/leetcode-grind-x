@@ -13,33 +13,17 @@ class Solution {
         if(head == null || head.next == null)return head;
         ListNode dummy = new ListNode(1, head);
         ListNode temp = dummy;
-        int position = 0;
         for(int i = 0; i < left-1; i++) {
             temp = temp.next;
         }
-        ListNode fronttail = temp;
-        ListNode midhead = temp.next;
-        for(int i = left-1; i < right; i++) {
-            temp = temp.next;
-        }
-        ListNode midtail = temp;
-        ListNode tailhead = temp.next;
-
-
-        fronttail.next = null;
-        midtail.next = null;
-
-        ListNode prev = null;
-        ListNode cur = midhead;
-        while(cur != null) {
+        ListNode prev = temp;
+        ListNode cur = prev.next;
+        for(int i = 0; i < right-left; i++) {
             ListNode next = cur.next;
-            cur.next = prev;
-            prev = cur;
-            cur = next;
+            cur.next = next.next;
+            next.next = prev.next;
+            prev.next = next;
         }
-
-        fronttail.next = prev;
-        midhead.next = tailhead;
         return dummy.next;
     }
 }
