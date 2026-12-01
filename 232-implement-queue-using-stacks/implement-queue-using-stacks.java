@@ -1,31 +1,24 @@
 class MyQueue {
-    Stack<Integer> st1;
-    Stack<Integer> st2;
+    ArrayDeque<Integer> st1;
+    ArrayDeque<Integer> st2;
     public MyQueue() {
-        st1 = new Stack<>();
-        st2 = new Stack<>();
+        st1 = new ArrayDeque<>();
+        st2 = new ArrayDeque<>();
     }
     
     public void push(int x) {
+        while(!st1.isEmpty()) st2.push(st1.pop());
         st1.push(x);
+        while(!st2.isEmpty()) st1.push(st2.pop());
+        
     }
     
     public int pop() {
-        while(!st1.isEmpty()) {
-            st2.push(st1.pop());
-        }
-        int removed = st2.pop();
-        while(!st2.isEmpty()) st1.push(st2.pop());
-        return removed;
+        return st1.pop();
     }
     
     public int peek() {
-        while(!st1.isEmpty()) {
-            st2.push(st1.pop());
-        }
-        int peeking = st2.peek();
-        while(!st2.isEmpty()) st1.push(st2.pop());
-        return peeking;
+        return st1.peek();
     }
     
     public boolean empty() {
