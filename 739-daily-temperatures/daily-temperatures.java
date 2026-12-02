@@ -1,15 +1,15 @@
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
         int n = temperatures.length;
-        int[] result = new int[n];
-        Stack<Integer> stack = new Stack<>();
-
-        for(int i = 0; i < temperatures.length; i++) {
-            while (!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {
-                int prevIndex = stack.pop();
-                result[prevIndex] = i - prevIndex;
+        int result[] = new int[n];
+        ArrayDeque<Integer> st = new ArrayDeque<>();
+        for(int i = n-1; i >=0; i--) {
+            while(!st.isEmpty() && temperatures[st.peek()] <= temperatures[i]) {
+                st.pop();
             }
-            stack.push(i);
+            if(st.isEmpty()) result[i] = 0;
+            else result[i] = st.peek() - i;
+            st.push(i);
         }
         return result;
     }
