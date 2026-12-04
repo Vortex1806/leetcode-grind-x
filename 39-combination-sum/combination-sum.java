@@ -1,22 +1,22 @@
 class Solution {
-    public void findSum(int[] candidates,int ind, int target, List<Integer> val, List<List<Integer>> ans) {
-        if(ind == candidates.length) {
+    private void getCombinationSum(int ind, int[] nums, int target, List<List<Integer>> result, List<Integer> currentList) {
+        if(ind >= nums.length) {
             if(target == 0) {
-                ans.add(new ArrayList<>(val));
+                result.add(new ArrayList<>(currentList));
             }
             return;
-        }     
-        if(candidates[ind] <= target) {
-            val.add(candidates[ind]);
-            findSum(candidates, ind, target - candidates[ind], val, ans);
-            val.remove(val.size()-1);
         }
-        findSum(candidates, ind+1, target, val, ans);
+        if(nums[ind] <= target) {
+            currentList.add(nums[ind]);
+            getCombinationSum(ind, nums, target-nums[ind], result, currentList);
+            currentList.remove(currentList.size()-1);
+        }
+        getCombinationSum(ind+1, nums, target, result, currentList);
     }
 
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        List<List<Integer>> ans = new ArrayList<>();
-        findSum(candidates, 0, target, new ArrayList<>(), ans);
-        return ans;
+        List<List<Integer>> result = new ArrayList<>();
+        getCombinationSum(0, candidates, target, result, new ArrayList<>());
+        return result;
     }
 }
