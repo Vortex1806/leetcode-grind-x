@@ -1,25 +1,22 @@
 class Solution {
-    public void findSubset(int[] candidates, int ind, int target, List<Integer> val, List<List<Integer>> ans) {
-        if (target == 0) {
-            ans.add(new ArrayList<>(val));
+    private void getCombinationSum(int ind, int[] nums, int target, List<List<Integer>> result, List<Integer> currentList) {
+        if(target < 0) return;
+        if(target == 0) {
+            result.add(new ArrayList<>(currentList));
             return;
         }
-
-        for (int i = ind; i < candidates.length; i++) {
-            if (i > ind && candidates[i] == candidates[i - 1]) continue;
-            if (candidates[i] > target) break;
-            val.add(candidates[i]);
-            findSubset(candidates, i + 1, target - candidates[i], val, ans);
-            val.remove(val.size() - 1);
+        for(int i = ind; i < nums.length; i++) {
+            if(i > ind && nums[i] == nums[i-1]) continue;
+            currentList.add(nums[i]);
+            getCombinationSum(i+1, nums, target-nums[i], result, currentList);
+            currentList.remove(currentList.size()-1);
         }
     }
 
     public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        List<List<Integer>> result = new ArrayList<>();
         Arrays.sort(candidates);
-        List<List<Integer>> ans = new ArrayList<>();
-
-        findSubset(candidates, 0, target, new ArrayList<>(), ans);
-        
-        return ans;
+        getCombinationSum(0, candidates, target, result, new ArrayList<>());
+        return result;
     }
 }
