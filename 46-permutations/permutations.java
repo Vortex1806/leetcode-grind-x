@@ -1,22 +1,23 @@
 class Solution {
-    public void generateAllPermutations(int[] nums, int[] map, List<List<Integer>> result, List<Integer> ds) {
-        if(ds.size() == nums.length) {
-            result.add(new ArrayList<>(ds));
+    public void generateAllPermutations(int ind, int[] nums, List<List<Integer>> result, List<Integer> copy) {
+        if(ind == nums.length-1) {
+            result.add(new ArrayList<>(copy));
             return;
         }
-        for(int i = 0; i < nums.length; i++) {
-            if(map[i] == 1) continue;
-            map[i] = 1;
-            ds.add(nums[i]);
-            generateAllPermutations(nums, map, result, ds);
-            map[i] = 0;
-            ds.remove(ds.size()-1);
+        for(int i = ind; i < nums.length; i++) {
+            Collections.swap(copy, ind, i);
+            generateAllPermutations(ind+1, nums, result, copy);
+            Collections.swap(copy, ind, i);
         }
     }
 
     public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
-        generateAllPermutations(nums, new int[nums.length], result, new ArrayList<>());
+        List<Integer> copy = new ArrayList<>();
+        for(int i = 0; i < nums.length; i++) {
+            copy.add(nums[i]);
+        }
+        generateAllPermutations(0, nums, result, copy);
         return result;
     }
 }
