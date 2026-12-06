@@ -1,12 +1,13 @@
 class Solution {
     private void getCombinationSum(int ind, int[] nums, int target, List<List<Integer>> result, List<Integer> currentList) {
-        if(ind >= nums.length) {
+        if(ind == nums.length) {
             if(target == 0) {
                 result.add(new ArrayList<>(currentList));
             }
             return;
         }
-        if(nums[ind] <= target) {
+
+        if(target >= nums[ind]) {
             currentList.add(nums[ind]);
             getCombinationSum(ind, nums, target-nums[ind], result, currentList);
             currentList.remove(currentList.size()-1);
