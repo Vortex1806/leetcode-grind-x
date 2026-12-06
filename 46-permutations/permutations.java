@@ -1,31 +1,22 @@
 class Solution {
-    private void swap(int i, int j, int[] nums) {
-        int temp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = temp;
-    }
-
-    private void permutations(int[] nums, int ind, List<List<Integer>> ans) {
-        if(ind == nums.length) {
-            List<Integer> ds = new ArrayList<>();
-            for(int i = 0; i < nums.length; i++) {
-                ds.add(nums[i]);
-            }
-            ans.add(new ArrayList<>(ds));
+    public void generateAllPermutations(int ind, int[] nums, int[] map, List<List<Integer>> result, List<Integer> ds) {
+        if(ds.size() == nums.length) {
+            result.add(new ArrayList<>(ds));
             return;
         }
-        for(int i = ind; i < nums.length; i++) {
-            swap(i, ind, nums);
-            permutations(nums, ind+1, ans);
-            swap(i, ind, nums);
+        for(int i = 0; i < nums.length; i++) {
+            if(map[i] == 1) continue;
+            map[i] = 1;
+            ds.add(nums[i]);
+            generateAllPermutations(i+1, nums, map, result, ds);
+            map[i] = 0;
+            ds.remove(ds.size()-1);
         }
     }
 
     public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
-
-        permutations(nums, 0, ans);
-
-        return ans;
+        List<List<Integer>> result = new ArrayList<>();
+        generateAllPermutations(0, nums, new int[nums.length], result, new ArrayList<>());
+        return result;
     }
 }
