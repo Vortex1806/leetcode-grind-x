@@ -1,19 +1,20 @@
 class Solution {
-    public void sub(int[] nums, int ind, List<Integer> subList, List<List<Integer>> newList) {
+    public void getSubsets(int ind, int[] nums, List<List<Integer>> result, List<Integer> currentList) {
         if(ind == nums.length) {
-            newList.add(new ArrayList<>(subList));
+            result.add(new ArrayList<>(currentList));
             return;
         }
-
-        subList.add(nums[ind]);
-        sub(nums, ind + 1, subList, newList);
-        subList.remove(subList.size() - 1);
-        sub(nums, ind + 1, subList, newList);
+        currentList.add(nums[ind]);
+        getSubsets(ind+1, nums, result, currentList);
+        currentList.remove(currentList.size()-1);
+        getSubsets(ind+1, nums, result, currentList);
     }
 
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> ansList = new ArrayList<>();
-        sub(nums, 0, new ArrayList<>(), ansList);
-        return ansList;
+        List<List<Integer>> result = new ArrayList<>();
+        List<Integer> currentList = new ArrayList<>();
+
+        getSubsets(0, nums, result, currentList);
+        return result;
     }
 }
