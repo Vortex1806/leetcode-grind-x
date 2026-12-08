@@ -1,31 +1,32 @@
 class Solution {
-    public void findCombo(Map<Character, String> digitMap, String digits, StringBuilder current, int ind, List<String> ans) {
-        if(ind == digits.length()) {
-            ans.add(current.toString());
-            return;
-        }
-        String letters = digitMap.get(digits.charAt(ind));
-        for(int i = 0; i < letters.length(); i++) {
-            current.append(letters.charAt(i));
-            findCombo(digitMap, digits, current, ind+1, ans);
-            current.deleteCharAt(current.length()-1);
-        }
+    Map<Character, List<Character>> phoneList = new HashMap<>();
+    private void initMap() {
+        phoneList.put('2', List.of('a', 'b', 'c'));
+        phoneList.put('3', List.of('d', 'e', 'f'));
+        phoneList.put('4', List.of('g', 'h', 'i'));
+        phoneList.put('5', List.of('j', 'k', 'l'));
+        phoneList.put('6', List.of('m', 'n', 'o'));
+        phoneList.put('7', List.of('p', 'q', 'r', 's'));
+        phoneList.put('8', List.of('t', 'u', 'v'));
+        phoneList.put('9', List.of('w', 'x', 'y', 'z'));
     }
 
+    public void generateAllCombinations(int ind, String digits, StringBuilder current, List<String> result) {
+        
+        if(ind == digits.length()) {
+            result.add(new String(current.toString()));
+            return;
+        }
+        for(int i = 0; i < phoneList.get(digits.charAt(ind)).size(); i++) {
+            current.append(phoneList.get(digits.charAt(ind)).get(i));
+            generateAllCombinations(ind+1, digits, current, result);
+            current.deleteCharAt(current.length() - 1);
+        }
+    }
     public List<String> letterCombinations(String digits) {
-        if(digits.length() == 0)return new ArrayList<>();
-        List<String> ans = new ArrayList<>();
-        Map<Character, String> digitMap = new HashMap<>();
-        digitMap.put('2', "abc");
-        digitMap.put('3', "def");
-        digitMap.put('4', "ghi");
-        digitMap.put('5', "jkl");
-        digitMap.put('6', "mno");
-        digitMap.put('7', "pqrs");
-        digitMap.put('8', "tuv");
-        digitMap.put('9', "wxyz");
-
-        findCombo(digitMap, digits, new StringBuilder(), 0, ans);
-        return ans;
+        List<String> result = new ArrayList<>();
+        initMap();
+        generateAllCombinations(0, digits, new StringBuilder(), result);
+        return result;
     }
 }
