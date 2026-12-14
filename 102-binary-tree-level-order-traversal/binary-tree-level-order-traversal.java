@@ -14,20 +14,23 @@
  * }
  */
 class Solution {
-    List<List<Integer>> ans = new ArrayList<>();
-
-    public void order(TreeNode node, int level) {
-        if(level == ans.size()){
-            ans.add(new ArrayList<>());
-        }
-        ans.get(level).add(node.val);
-        if(node.left != null) order(node.left, level+1);
-        if(node.right != null) order(node.right, level+1);
-    }
-
     public List<List<Integer>> levelOrder(TreeNode root) {
-        if(root==null)return ans;
-        order(root, 0);
-        return ans;
+        if(root == null) return new ArrayList<>();
+        ArrayDeque<TreeNode> queue = new ArrayDeque<>();
+        queue.offer(root);
+        List<List<Integer>> result = new ArrayList<>();
+        while(!queue.isEmpty()) {
+            List<Integer> level = new ArrayList<>();
+            int iterations = queue.size();
+            for(int i = 0; i < iterations; i++) {
+                TreeNode temp = queue.poll();
+                if(temp.left != null) queue.offer(temp.left);
+                if(temp.right != null) queue.offer(temp.right);
+                level.add(temp.val);
+            }
+            result.add(new ArrayList<>(level));
+            level.clear();
+        }
+        return result;
     }
 }
