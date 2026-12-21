@@ -14,17 +14,19 @@
  * }
  */
 class Solution {
-    public TreeNode invertTree(TreeNode root) {
-        invertTreeHelper(root);
-        return root;
+    private void invert(TreeNode root) {
+        if(root == null) return;
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
+
+        invert(root.left);
+        invert(root.right);
+
     }
 
-    private void invertTreeHelper(TreeNode node) {
-        if(node == null)return;
-        TreeNode temp = node.left;
-        node.left = node.right;
-        node.right = temp;
-        invertTree(node.left);
-        invertTree(node.right);
+    public TreeNode invertTree(TreeNode root) {
+        invert(root);
+        return root;
     }
 }
