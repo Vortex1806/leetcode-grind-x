@@ -14,12 +14,19 @@
  * }
  */
 class Solution {
-    public boolean isSameTree(TreeNode p, TreeNode q) {
-        if(p == null || q == null) {
-            if(p == null && q == null) return true;
-            else return false;
-        }
+    private boolean check(TreeNode p, TreeNode q) {
+        if(p == null && q == null) return true;
+        if(p == null && q != null || p != null && q == null) return false;
         if(p.val != q.val) return false;
-        return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+
+        boolean checkLeft = check(p.left, q.left);
+        if(checkLeft == false) return false;
+        boolean checkRight = check(p.right, q.right);
+        if(checkRight == false) return false;
+
+        return true;
+    }
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        return check(p, q);
     }
 }
