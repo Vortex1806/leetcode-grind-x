@@ -22,20 +22,21 @@ class Solution {
         st.offer(root);
         while(!st.isEmpty()) {
             int elements = st.size();
-            ArrayList<Integer> temp = new ArrayList<>();
+            ArrayDeque<Integer> temp = new ArrayDeque<>();
             for(int i = 0; i < elements; i++) {
                 TreeNode value = st.poll();
+                if(reverse) {
+                    temp.addFirst(value.val);
+                } else {
+                    temp.addLast(value.val);
+                }
+                
                 if(value.left != null) st.offer(value.left);
                 if(value.right != null) st.offer(value.right);
-                temp.add(value.val);
-            }
-            if(reverse) {
-                Collections.reverse(temp);
             }
             reverse = !reverse;
-            result.add(temp);
+            result.add(new ArrayList<>(temp));
         }
         return result;
-
     }
 }
