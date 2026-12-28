@@ -14,18 +14,19 @@
  * }
  */
 class Solution {
-    private int maxi = 0;
-    private int height(TreeNode root) {
-        if(root == null) return 0;
-        int leftHeight = height(root.left);
-        int rightHeight = height(root.right);
-        maxi = Math.max(maxi, leftHeight+rightHeight);
-        return 1 + Math.max(leftHeight, rightHeight);
+    int maxLength = Integer.MIN_VALUE;
+    public int diameterOfBinaryTree(TreeNode root) {
+        height(root, maxLength);
+        return maxLength;
+
+       
     }
 
-    public int diameterOfBinaryTree(TreeNode root) {
+    public int height(TreeNode root, int maxValue) {
         if(root == null) return 0;
-        height(root);
-        return maxi;
+        int left = height(root.left, maxValue);
+        int right = height(root.right, maxValue);
+        maxLength = Math.max(maxLength, left + right);
+        return 1 + Math.max(left, right);
     }
 }
