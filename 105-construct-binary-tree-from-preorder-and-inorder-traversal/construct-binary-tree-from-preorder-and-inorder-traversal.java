@@ -14,21 +14,29 @@
  * }
  */
 class Solution {
-    int preOrderIndex = 0;
-    Map<Integer, Integer> inorderMap = new HashMap<>();
     public TreeNode buildTree(int[] preorder, int[] inorder) {
-        for(int i = 0; i < inorder.length; i++) inorderMap.put(inorder[i], i);
-        return build(preorder, 0, inorder.length-1);
+        HashMap<Integer, Integer> inMap = new HashMap<>();
+        for(int i = 0; i < inorder.length; i++) {
+            inMap.put(inorder[i], i);
+        }
+
+        TreeNode root = buildTree(preorder, 0, preorder.length-1, inorder, 0, inorder.length-1, inMap);
+
+        return root;
     }
 
-    public TreeNode build(int[] preorder, int left, int right) {
-        if(left > right)return null;
-        int val = preorder[preOrderIndex];
-        TreeNode root = new TreeNode(val);
-        preOrderIndex++;
-        int mid = inorderMap.get(val);
-        root.left = build(preorder, left, mid-1);
-        root.right = build(preorder, mid+1, right);
-        return root;
+    private TreeNode buildTree(int[] preorder, int pStart, int pEnd, int[] inorder, int inStart, int inEnd, Map<Integer, Integer> inMap) {
+
+            if(pStart > pEnd || inStart > inEnd) return null;
+            TreeNode root = new TreeNode(preorder[pStart]);
+
+            int inOrderRootIndex = inMap.get(root.val);
+
+            int totalNumbersToTake = inOrderRootIndex - inStart;
+
+            root.left = buildTree(preorder, pStart + 1, pStart + totalNumbersToTake, inorder, inStart, inOrderRootIndex-1, inMap);
+            root.right = buildTree(preorder, pStart + totalNumbersToTake + 1, pEnd, inorder, inOrderRootIndex +1, inEnd, inMap);
+
+            return root;
     }
 }
